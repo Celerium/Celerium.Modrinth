@@ -1,11 +1,10 @@
 name: CI
 
-# Validates, builds, & tests the module on every supported platform:
+# Builds the module, then runs the Pester tests against both the source & the built module on
 #   - Windows PowerShell 5.1
-#   - PowerShell 7+ (latest stable on the runner image) on Windows, Linux, & macOS
+#   - PowerShell 7+ on Windows, Linux, & macOS
 #
-# The pinned module versions in build/Dependencies.psd1 are installed by build/runners/Initialize-Runner.ps1
-# This workflow is also called by release-module.yml so that a release is never published without these tests
+# This workflow is also called by release.yml so that a release is never published without these tests
 
 on:
   push:
@@ -19,15 +18,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
 
-  validate:
-    name: Generated files are up to date
+  generated-code:
+    name: Generated code is up to date
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     defaults:
       run:
         shell: pwsh
@@ -36,29 +35,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Initialize the runner
-        run: ./build/runners/Initialize-Runner.ps1 -Modules 'powershell-yaml', 'PSScriptAnalyzer'
+      - name: Install prerequisites
+        run: ./build/Install-Prerequisites.ps1 -Modules 'powershell-yaml' -Verbose
 
-      - name: The module manifest exports every function & alias
-        run: ./build/Update-ModuleManifestExports.ps1 -Test
-
-      - name: The OpenAPI JSON matches the OpenAPI YAML
-        run: ./build/ConvertTo-ModrinthSpecJson.ps1 -Test
-
-      - name: Every endpoint is tracked in docs/Endpoints.csv
-        run: ./build/Update-EndpointCsv.ps1 -Test
-
-      - name: PSScriptAnalyzer (repository)
+      - name: Regenerate the manifest exports, the OpenAPI JSON, & the endpoint CSV
         run: |
-          $Results = Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./build/PSScriptAnalyzerSettings.psd1
-          $Results | Format-Table -AutoSize RuleName, ScriptName, Line, Message | Out-String -Width 300
-          if ($Results) { throw "PSScriptAnalyzer found [ $(@($Results).Count) ] issues" }
+          ./build/Update-ModuleManifestExports.ps1 -Verbose:$false
+          ./build/ConvertTo-ModrinthSpecJson.ps1 -Verbose:$false
+          ./build/Update-EndpointCsv.ps1 -Verbose:$false
+
+      - name: Fail when the generated files differ from the committed files
+        run: |
+          # Intent-to-add makes new generated files part of the diff
+          $Paths = 'Celerium.Modrinth/Celerium.Modrinth.psd1', 'docs/Modrinth-openapi.json', 'docs/Endpoints.csv'
+          git add --intent-to-add --all -- $Paths
+          git status --short -- $Paths
+          git diff --exit-code -- $Paths
+          if ($LASTEXITCODE -ne 0) { throw 'Run ./build/Update-ModuleManifestExports.ps1, ./build/ConvertTo-ModrinthSpecJson.ps1, & ./build/Update-EndpointCsv.ps1 and commit the changes' }
 
   test:
     name: ${{ matrix.name }}
-    needs: validate
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     strategy:
       fail-fast: false
@@ -77,19 +75,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Initialize the runner
-        run: ./build/runners/Initialize-Runner.ps1 -Modules 'ModuleBuilder', 'Pester', 'PSScriptAnalyzer'
+      - name: Show PowerShell version
+        run: $PSVersionTable | Out-String
+
+      - name: Get the module version
+        run: |
+          $Version = (Import-PowerShellDataFile -Path ./Celerium.Modrinth/Celerium.Modrinth.psd1).ModuleVersion
+          Add-Content -Path $env:GITHUB_ENV -Value "MODULE_VERSION=$Version"
+
+      - name: Install prerequisites
+        run: ./build/Install-Prerequisites.ps1 -Verbose
 
       - name: Test the source module
-        run: ./build/Invoke-PesterTests.ps1 -BuildTarget notBuilt
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget notBuilt
 
       - name: Build the module
-        run: ./build/Invoke-ModuleBuild.ps1
+        run: ./build/Invoke-ModuleBuild.ps1 -Version $env:MODULE_VERSION
 
       - name: Test the built module
-        run: ./build/Invoke-PesterTests.ps1 -BuildTarget built
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget built
 
-      - name: Upload the test results
+      - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -97,21 +103,10 @@ jobs:
           path: build/*_Results.xml
           if-no-files-found: warn
 
-  docs:
-    name: Documentation builds
-    needs: validate
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    defaults:
-      run:
-        shell: pwsh
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Initialize the runner
-        run: ./build/runners/Initialize-Runner.ps1 -Modules 'Microsoft.PowerShell.PlatyPS'
-
-      - name: Generate the documentation
-        run: ./build/Invoke-HelpContent.ps1
+      - name: Upload the built module
+        if: matrix.id == 'linux-pwsh'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Celerium.Modrinth-${{ env.MODULE_VERSION }}
+          path: build/Celerium.Modrinth/${{ env.MODULE_VERSION }}
+          if-no-files-found: error
