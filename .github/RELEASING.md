@@ -1,16 +1,16 @@
 # Releasing Celerium.Modrinth
 
 Every publication of the module to the PowerShell Gallery runs the same release logic in
-[release-module.yml](workflows/release-module.yml). Because the publish step only runs inside that
+[release.yml](workflows/release.yml). Because the publish step only runs inside that
 workflow, a published version always gets its GitHub release, its `CHANGELOG.md` entry, & its
 committed build output.
 
-## Release paths
+## Starting a release
 
-| Path      | How to start it                                                                                              |
-|-----------|--------------------------------------------------------------------------------------------------------------|
-| Manual    | GitHub: **Actions > Release > Run workflow** (`dry_run` is on by default), or from a workstation: `./build/Publish-CeleriumModule.ps1 -Wait` |
-| Automatic | Merge a change of `ModuleVersion` in `Celerium.Modrinth/Celerium.Modrinth.psd1` to `main` ([release-auto.yml](workflows/release-auto.yml)). Nothing happens when the `v<Version>` tag already exists |
+Releases are only started manually, merging a new `ModuleVersion` to `main` does not release it:
+
+- GitHub: **Actions > Release > Run workflow** (`dry_run` is on by default)
+- From a workstation: `./build/Publish-CeleriumModule.ps1 -Wait` (requires the GitHub CLI)
 
 `./build/Publish-CeleriumModule.ps1 -NuGetApiKey ...` (direct publishing) refuses to run outside GitHub Actions.
 
@@ -32,7 +32,7 @@ publications, releases, or changelog entries. Releases run one at a time (`concu
 
 1. Increase `ModuleVersion` in `Celerium.Modrinth/Celerium.Modrinth.psd1` ([semantic versioning](https://semver.org))
 2. Run the checks locally (`./build/Invoke-PesterTests.ps1`, `./build/Invoke-ModuleBuild.ps1`, `./build/Invoke-PesterTests.ps1 -BuildTarget built`)
-3. Merge to `main` (automatic release), or run the **Release** workflow with `dry_run` off (manual release)
+3. Merge to `main`, then run the **Release** workflow with `dry_run` on to validate, then again with `dry_run` off to release
 4. Check the GitHub release, the Gallery page, & the `release: v<Version>` commit on `main`
 
 ## Required secrets & permissions
