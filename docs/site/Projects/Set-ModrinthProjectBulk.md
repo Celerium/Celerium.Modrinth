@@ -26,7 +26,7 @@ Set-ModrinthProjectBulk [-Ids] <string[]> [-Categories <string[]>] [-AddCategori
  [-AddAdditionalCategories <string[]>] [-RemoveAdditionalCategories <string[]>]
  [-DonationUrls <hashtable[]>] [-AddDonationUrls <hashtable[]>] [-RemoveDonationUrls <hashtable[]>]
  [-IssuesUrl <string>] [-SourceUrl <string>] [-WikiUrl <string>] [-DiscordUrl <string>]
- [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm]
+ [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

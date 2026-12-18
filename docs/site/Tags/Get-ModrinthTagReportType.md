@@ -21,7 +21,7 @@ Gets the Modrinth report types
 ### __AllParameterSets
 
 ```
-Get-ModrinthTagReportType
+Get-ModrinthTagReportType [<CommonParameters>]
 ```
 
 ## ALIASES

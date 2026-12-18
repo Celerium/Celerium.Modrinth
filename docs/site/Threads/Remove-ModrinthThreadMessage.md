@@ -21,7 +21,7 @@ Deletes a Modrinth thread message
 ### __AllParameterSets
 
 ```
-Remove-ModrinthThreadMessage [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ModrinthThreadMessage [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

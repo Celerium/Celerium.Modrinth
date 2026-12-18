@@ -21,19 +21,19 @@ Gets the members of one or more Modrinth teams
 ### ByProject (Default)
 
 ```
-Get-ModrinthTeamMember [-ProjectId] <string>
+Get-ModrinthTeamMember [-ProjectId] <string> [<CommonParameters>]
 ```
 
 ### ByTeam
 
 ```
-Get-ModrinthTeamMember -TeamId <string>
+Get-ModrinthTeamMember -TeamId <string> [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Get-ModrinthTeamMember -TeamIds <string[]>
+Get-ModrinthTeamMember -TeamIds <string[]> [<CommonParameters>]
 ```
 
 ## ALIASES

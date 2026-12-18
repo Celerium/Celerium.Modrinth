@@ -21,7 +21,7 @@ Deletes a Modrinth version
 ### __AllParameterSets
 
 ```
-Remove-ModrinthVersion [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ModrinthVersion [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

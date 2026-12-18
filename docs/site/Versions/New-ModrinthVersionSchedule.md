@@ -22,7 +22,7 @@ Schedules the release of a Modrinth version
 
 ```
 New-ModrinthVersionSchedule [-Id] <string> -Time <datetime> -RequestedStatus <string> [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

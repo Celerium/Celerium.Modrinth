@@ -22,14 +22,14 @@ Gets the latest Modrinth version of one or more projects from file hashes
 
 ```
 New-ModrinthVersionFileUpdate [-Hash] <string> -Loaders <string[]> -GameVersions <string[]>
- [-Algorithm <string>] [-VersionTypes <string[]>] [-WhatIf] [-Confirm]
+ [-Algorithm <string>] [-VersionTypes <string[]>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
 New-ModrinthVersionFileUpdate -Hashes <string[]> -Loaders <string[]> -GameVersions <string[]>
- [-Algorithm <string>] [-VersionTypes <string[]>] [-WhatIf] [-Confirm]
+ [-Algorithm <string>] [-VersionTypes <string[]>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -62,7 +62,6 @@ Returns the latest Fabric version for Minecraft 1.20.1 of the project of the fil
 ```powershell
 $Hashes = (Get-ChildItem -Path .\mods -Filter *.jar | Get-FileHash -Algorithm SHA512).Hash.ToLower()
 ```
-
 New-ModrinthVersionFileUpdate -Hashes $Hashes -Algorithm sha512 -Loaders 'fabric', 'quilt' -GameVersions '1.20.1' -VersionTypes release
 
 Returns the latest Fabric or Quilt release for Minecraft 1.20.1 of the projects of all of the jar files in the mods folder

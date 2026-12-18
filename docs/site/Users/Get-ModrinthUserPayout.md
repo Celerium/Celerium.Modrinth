@@ -21,7 +21,7 @@ Gets the payout history of a Modrinth user
 ### __AllParameterSets
 
 ```
-Get-ModrinthUserPayout [-Id] <string>
+Get-ModrinthUserPayout [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

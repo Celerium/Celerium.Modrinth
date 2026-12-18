@@ -21,7 +21,7 @@ Removes the avatar of a Modrinth user
 ### __AllParameterSets
 
 ```
-Remove-ModrinthUserIcon [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ModrinthUserIcon [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

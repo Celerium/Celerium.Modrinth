@@ -21,7 +21,7 @@ Gets all of the dependencies of a Modrinth project
 ### __AllParameterSets
 
 ```
-Get-ModrinthProjectDependency [-Id] <string>
+Get-ModrinthProjectDependency [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

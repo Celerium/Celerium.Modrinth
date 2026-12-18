@@ -21,13 +21,13 @@ Gets one or more Modrinth projects
 ### ById (Default)
 
 ```
-Get-ModrinthProject [-Id] <string>
+Get-ModrinthProject [-Id] <string> [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Get-ModrinthProject -Ids <string[]>
+Get-ModrinthProject -Ids <string[]> [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,7 +22,7 @@ Builds the Modrinth OAuth authorization URL
 
 ```
 Get-ModrinthOAuthAuthorizationUri [-ClientId] <string> [-RedirectUri] <string> [-Scope] <string[]>
- [[-State] <string>] [[-AuthorizationUri] <string>]
+ [[-State] <string>] [[-AuthorizationUri] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

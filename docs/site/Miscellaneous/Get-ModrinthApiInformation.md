@@ -21,7 +21,7 @@ Gets information about the Modrinth API
 ### __AllParameterSets
 
 ```
-Get-ModrinthApiInformation
+Get-ModrinthApiInformation [<CommonParameters>]
 ```
 
 ## ALIASES

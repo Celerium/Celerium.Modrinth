@@ -21,7 +21,7 @@ Deletes the icon of a Modrinth project
 ### __AllParameterSets
 
 ```
-Remove-ModrinthProjectIcon [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ModrinthProjectIcon [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

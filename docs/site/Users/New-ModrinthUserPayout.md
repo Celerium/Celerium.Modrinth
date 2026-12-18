@@ -21,7 +21,7 @@ Withdraws the payout balance of a Modrinth user to PayPal or Venmo
 ### __AllParameterSets
 
 ```
-New-ModrinthUserPayout [-Id] <string> -Amount <int> [-WhatIf] [-Confirm]
+New-ModrinthUserPayout [-Id] <string> -Amount <int> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

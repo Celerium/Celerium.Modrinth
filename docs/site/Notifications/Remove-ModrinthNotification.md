@@ -21,13 +21,13 @@ Deletes one or more Modrinth notifications
 ### ById (Default)
 
 ```
-Remove-ModrinthNotification [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ModrinthNotification [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Remove-ModrinthNotification -Ids <string[]> [-WhatIf] [-Confirm]
+Remove-ModrinthNotification -Ids <string[]> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

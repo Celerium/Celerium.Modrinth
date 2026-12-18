@@ -21,7 +21,7 @@ Reads an image file that is uploaded to the Modrinth API
 ### __AllParameterSets
 
 ```
-Get-ModrinthImageFile [-Path] <string>
+Get-ModrinthImageFile [-Path] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets the projects that a Modrinth user follows
 ### __AllParameterSets
 
 ```
-Get-ModrinthUserFollowedProject [-Id] <string>
+Get-ModrinthUserFollowedProject [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

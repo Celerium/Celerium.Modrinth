@@ -21,7 +21,7 @@ Gets the Modrinth donation platforms
 ### __AllParameterSets
 
 ```
-Get-ModrinthTagDonationPlatform
+Get-ModrinthTagDonationPlatform [<CommonParameters>]
 ```
 
 ## ALIASES

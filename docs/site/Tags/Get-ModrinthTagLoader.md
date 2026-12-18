@@ -21,7 +21,7 @@ Gets the Modrinth loaders
 ### __AllParameterSets
 
 ```
-Get-ModrinthTagLoader
+Get-ModrinthTagLoader [<CommonParameters>]
 ```
 
 ## ALIASES

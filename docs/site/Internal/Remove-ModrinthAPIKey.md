@@ -21,7 +21,7 @@ Removes the Modrinth token from memory
 ### __AllParameterSets
 
 ```
-Remove-ModrinthAPIKey [-WhatIf] [-Confirm]
+Remove-ModrinthAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

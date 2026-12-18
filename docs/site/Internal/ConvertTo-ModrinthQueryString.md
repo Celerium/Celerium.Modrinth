@@ -21,7 +21,7 @@ Converts query parameters into a url encoded query string
 ### __AllParameterSets
 
 ```
-ConvertTo-ModrinthQueryString [[-QueryParameter] <hashtable>]
+ConvertTo-ModrinthQueryString [[-QueryParameter] <hashtable>] [<CommonParameters>]
 ```
 
 ## ALIASES

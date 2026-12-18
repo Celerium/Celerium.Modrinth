@@ -21,7 +21,7 @@ Creates a multipart/form-data request body
 ### __AllParameterSets
 
 ```
-ConvertTo-ModrinthMultipartBody [-Data] <Object> [[-File] <hashtable[]>]
+ConvertTo-ModrinthMultipartBody [-Data] <Object> [[-File] <hashtable[]>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,13 +21,13 @@ Marks one or more Modrinth notifications as read
 ### ById (Default)
 
 ```
-Set-ModrinthNotification [-Id] <string> [-WhatIf] [-Confirm]
+Set-ModrinthNotification [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Set-ModrinthNotification -Ids <string[]> [-WhatIf] [-Confirm]
+Set-ModrinthNotification -Ids <string[]> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

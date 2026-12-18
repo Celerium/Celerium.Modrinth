@@ -22,6 +22,7 @@ Removes a member from a Modrinth team
 
 ```
 Remove-ModrinthTeamMember [-TeamId] <string> [-UserId] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

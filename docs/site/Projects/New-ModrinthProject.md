@@ -27,6 +27,7 @@ New-ModrinthProject [-Slug] <string> [-Title] <string> [-Description] <string> [
  [[-IssuesUrl] <string>] [[-SourceUrl] <string>] [[-WikiUrl] <string>] [[-DiscordUrl] <string>]
  [[-DonationUrls] <hashtable[]>] [[-Status] <string>] [[-RequestedStatus] <string>]
  [[-IconPath] <string>] [[-AdditionalProperty] <hashtable>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

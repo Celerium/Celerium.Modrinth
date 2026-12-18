@@ -21,19 +21,19 @@ Gets one or more Modrinth notifications
 ### ById (Default)
 
 ```
-Get-ModrinthNotification [-Id] <string>
+Get-ModrinthNotification [-Id] <string> [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Get-ModrinthNotification -Ids <string[]>
+Get-ModrinthNotification -Ids <string[]> [<CommonParameters>]
 ```
 
 ### ByUser
 
 ```
-Get-ModrinthNotification -UserId <string>
+Get-ModrinthNotification -UserId <string> [<CommonParameters>]
 ```
 
 ## ALIASES

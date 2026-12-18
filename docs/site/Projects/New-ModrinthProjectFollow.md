@@ -21,7 +21,7 @@ Follows a Modrinth project
 ### __AllParameterSets
 
 ```
-New-ModrinthProjectFollow [-Id] <string> [-WhatIf] [-Confirm]
+New-ModrinthProjectFollow [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

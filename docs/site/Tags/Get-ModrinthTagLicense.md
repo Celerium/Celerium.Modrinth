@@ -21,13 +21,13 @@ Gets the Modrinth licenses or the text of a license
 ### List (Default)
 
 ```
-Get-ModrinthTagLicense
+Get-ModrinthTagLicense [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-ModrinthTagLicense [-Id] <string>
+Get-ModrinthTagLicense [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

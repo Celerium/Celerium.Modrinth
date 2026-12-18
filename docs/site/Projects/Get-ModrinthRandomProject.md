@@ -21,7 +21,7 @@ Gets random Modrinth projects
 ### __AllParameterSets
 
 ```
-Get-ModrinthRandomProject [-Count] <int>
+Get-ModrinthRandomProject [-Count] <int> [<CommonParameters>]
 ```
 
 ## ALIASES

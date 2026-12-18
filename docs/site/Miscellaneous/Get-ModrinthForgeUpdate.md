@@ -21,7 +21,7 @@ Gets the Forge update checker JSON of a Modrinth project
 ### __AllParameterSets
 
 ```
-Get-ModrinthForgeUpdate [-Id] <string> [-NeoForge <string>]
+Get-ModrinthForgeUpdate [-Id] <string> [-NeoForge <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -26,7 +26,7 @@ Set-ModrinthProject [-Id] <string> [-Slug <string>] [-Title <string>] [-Descript
  [-RequestedStatus <string>] [-IssuesUrl <string>] [-SourceUrl <string>] [-WikiUrl <string>]
  [-DiscordUrl <string>] [-DonationUrls <hashtable[]>] [-ClientSide <string>] [-ServerSide <string>]
  [-ModerationMessage <string>] [-ModerationMessageBody <string>] [-AdditionalProperty <hashtable>]
- [-WhatIf] [-Confirm]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

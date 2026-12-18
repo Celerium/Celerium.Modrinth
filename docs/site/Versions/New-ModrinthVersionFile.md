@@ -22,7 +22,7 @@ Adds files to a Modrinth version
 
 ```
 New-ModrinthVersionFile [-Id] <string> -FilePath <string[]> [-FileTypes <hashtable>] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

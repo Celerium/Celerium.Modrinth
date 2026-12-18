@@ -21,7 +21,7 @@ Gets the Modrinth categories
 ### __AllParameterSets
 
 ```
-Get-ModrinthTagCategory
+Get-ModrinthTagCategory [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,6 +22,7 @@ Adds a user to a Modrinth team
 
 ```
 New-ModrinthTeamMember [-TeamId] <string> [-UserId] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

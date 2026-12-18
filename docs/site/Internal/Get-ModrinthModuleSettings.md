@@ -22,7 +22,7 @@ Gets the saved Modrinth configuration settings
 
 ```
 Get-ModrinthModuleSettings [[-ModrinthConfigPath] <string>] [[-ModrinthConfigFile] <string>]
- [-OpenConfigFile]
+ [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES

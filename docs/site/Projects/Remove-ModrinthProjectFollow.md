@@ -21,7 +21,7 @@ Unfollows a Modrinth project
 ### __AllParameterSets
 
 ```
-Remove-ModrinthProjectFollow [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ModrinthProjectFollow [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -25,7 +25,7 @@ Set-ModrinthVersion [-Id] <string> [-Name <string>] [-VersionNumber <string>] [-
  [-Dependencies <hashtable[]>] [-GameVersions <string[]>] [-VersionType <string>]
  [-Loaders <string[]>] [-Featured <bool>] [-Status <string>] [-RequestedStatus <string>]
  [-PrimaryFile <string[]>] [-FileTypes <hashtable[]>] [-AdditionalProperty <hashtable>] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

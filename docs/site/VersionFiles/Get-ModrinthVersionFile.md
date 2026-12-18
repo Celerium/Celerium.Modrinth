@@ -22,6 +22,7 @@ Gets a Modrinth version from the hash of one of its files
 
 ```
 Get-ModrinthVersionFile [-Hash] <string> [-Algorithm <string>] [-Multiple <bool>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

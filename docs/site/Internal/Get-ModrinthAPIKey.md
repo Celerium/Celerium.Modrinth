@@ -21,7 +21,7 @@ Gets the Modrinth token
 ### __AllParameterSets
 
 ```
-Get-ModrinthAPIKey [-AsPlainText]
+Get-ModrinthAPIKey [-AsPlainText] [<CommonParameters>]
 ```
 
 ## ALIASES

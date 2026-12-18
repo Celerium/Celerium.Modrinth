@@ -26,6 +26,7 @@ New-ModrinthVersion [-ProjectId] <string> [-Name] <string> [-VersionNumber] <str
  [-VersionType] <string> [-Loaders] <string[]> [[-Status] <string>] [[-RequestedStatus] <string>]
  [[-Environment] <string>] [[-FilePath] <string[]>] [[-PrimaryFile] <string>]
  [[-FileTypes] <hashtable>] [[-AdditionalProperty] <hashtable>] [-Featured] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

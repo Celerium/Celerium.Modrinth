@@ -21,13 +21,13 @@ Sets the token used to authenticate API calls
 ### AsPlainText (Default)
 
 ```
-Add-ModrinthAPIKey [[-ApiKey] <string>]
+Add-ModrinthAPIKey [[-ApiKey] <string>] [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
-Add-ModrinthAPIKey -ApiKeySecureString <securestring>
+Add-ModrinthAPIKey -ApiKeySecureString <securestring> [<CommonParameters>]
 ```
 
 ## ALIASES

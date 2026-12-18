@@ -23,6 +23,7 @@ Makes an API request to the Modrinth API
 ```
 Invoke-ModrinthRequest -ResourceUri <string> [-Method <string>] [-QueryParameter <hashtable>]
  [-Headers <hashtable>] [-Authentication <string>] [-Unversioned] [-AllResults] [-SensitiveBody]
+ [<CommonParameters>]
 ```
 
 ### JsonBody
@@ -30,7 +31,7 @@ Invoke-ModrinthRequest -ResourceUri <string> [-Method <string>] [-QueryParameter
 ```
 Invoke-ModrinthRequest -ResourceUri <string> -Body <Object> [-Method <string>]
  [-QueryParameter <hashtable>] [-Headers <hashtable>] [-Authentication <string>] [-Unversioned]
- [-AllResults] [-SensitiveBody]
+ [-AllResults] [-SensitiveBody] [<CommonParameters>]
 ```
 
 ### RawBody
@@ -38,7 +39,7 @@ Invoke-ModrinthRequest -ResourceUri <string> -Body <Object> [-Method <string>]
 ```
 Invoke-ModrinthRequest -ResourceUri <string> -RawBody <byte[]> -ContentType <string>
  [-Method <string>] [-QueryParameter <hashtable>] [-Headers <hashtable>] [-Authentication <string>]
- [-Unversioned] [-AllResults] [-SensitiveBody]
+ [-Unversioned] [-AllResults] [-SensitiveBody] [<CommonParameters>]
 ```
 
 ### FormBody
@@ -46,7 +47,7 @@ Invoke-ModrinthRequest -ResourceUri <string> -RawBody <byte[]> -ContentType <str
 ```
 Invoke-ModrinthRequest -ResourceUri <string> -FormBody <hashtable> [-Method <string>]
  [-QueryParameter <hashtable>] [-Headers <hashtable>] [-Authentication <string>] [-Unversioned]
- [-AllResults] [-SensitiveBody]
+ [-AllResults] [-SensitiveBody] [<CommonParameters>]
 ```
 
 ## ALIASES

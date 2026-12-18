@@ -21,19 +21,19 @@ Gets one or more Modrinth reports
 ### Open (Default)
 
 ```
-Get-ModrinthReport [-Count <int>]
+Get-ModrinthReport [-Count <int>] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-ModrinthReport [-Id] <string>
+Get-ModrinthReport [-Id] <string> [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Get-ModrinthReport -Ids <string[]>
+Get-ModrinthReport -Ids <string[]> [<CommonParameters>]
 ```
 
 ## ALIASES

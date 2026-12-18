@@ -22,7 +22,7 @@ Reports a Modrinth project, user, or version
 
 ```
 New-ModrinthReport [-ReportType] <string> [-ItemId] <string> [-ItemType] <string> [-Body] <string>
- [-WhatIf] [-Confirm]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

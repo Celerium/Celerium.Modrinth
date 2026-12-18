@@ -22,14 +22,14 @@ Searches for Modrinth projects
 
 ```
 Get-ModrinthSearch [[-Query] <string>] [-Facets <Object[]>] [-Index <string>] [-Offset <int>]
- [-Limit <int>] [-Raw]
+ [-Limit <int>] [-Raw] [<CommonParameters>]
 ```
 
 ### AllResults
 
 ```
 Get-ModrinthSearch [[-Query] <string>] -AllResults [-Facets <Object[]>] [-Index <string>]
- [-Offset <int>] [-Limit <int>]
+ [-Offset <int>] [-Limit <int>] [<CommonParameters>]
 ```
 
 ## ALIASES

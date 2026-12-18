@@ -21,13 +21,13 @@ Sets the base URI for the Modrinth API connection
 ### CustomUri (Default)
 
 ```
-Add-ModrinthBaseURI [[-BaseUri] <string>]
+Add-ModrinthBaseURI [[-BaseUri] <string>] [<CommonParameters>]
 ```
 
 ### Environment
 
 ```
-Add-ModrinthBaseURI -Environment <string>
+Add-ModrinthBaseURI -Environment <string> [<CommonParameters>]
 ```
 
 ## ALIASES

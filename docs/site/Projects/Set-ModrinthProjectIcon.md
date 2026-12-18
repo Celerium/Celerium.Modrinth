@@ -21,7 +21,7 @@ Changes the icon of a Modrinth project
 ### __AllParameterSets
 
 ```
-Set-ModrinthProjectIcon [-Id] <string> -Path <string> [-WhatIf] [-Confirm]
+Set-ModrinthProjectIcon [-Id] <string> -Path <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

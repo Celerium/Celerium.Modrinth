@@ -22,7 +22,7 @@ Adds an image to the gallery of a Modrinth project
 
 ```
 New-ModrinthGalleryImage [-Id] <string> -Path <string> -Featured <bool> [-Title <string>]
- [-Description <string>] [-Ordering <int>] [-WhatIf] [-Confirm]
+ [-Description <string>] [-Ordering <int>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,7 +22,7 @@ Exchanges a Modrinth OAuth authorization code for an access token
 
 ```
 New-ModrinthOAuthToken [-Code] <string> [-ClientId] <string> [-RedirectUri] <string>
- [-ClientSecret] <securestring> [-WhatIf] [-Confirm]
+ [-ClientSecret] <securestring> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

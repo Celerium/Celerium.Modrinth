@@ -21,7 +21,7 @@ Tests the Modrinth token
 ### __AllParameterSets
 
 ```
-Test-ModrinthAPIKey [[-BaseUri] <string>]
+Test-ModrinthAPIKey [[-BaseUri] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,6 +23,7 @@ Modifies a member of a Modrinth team
 ```
 Set-ModrinthTeamMember [-TeamId] <string> [-UserId] <string> [-Role <string>] [-Permissions <long>]
  [-PayoutsSplit <int>] [-Ordering <int>] [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

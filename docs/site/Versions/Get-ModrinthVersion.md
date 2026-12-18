@@ -21,26 +21,26 @@ Gets one or more Modrinth versions
 ### ById (Default)
 
 ```
-Get-ModrinthVersion [-Id] <string>
+Get-ModrinthVersion [-Id] <string> [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Get-ModrinthVersion -Ids <string[]>
+Get-ModrinthVersion -Ids <string[]> [<CommonParameters>]
 ```
 
 ### ByProjectVersion
 
 ```
-Get-ModrinthVersion -ProjectId <string> -VersionNumber <string>
+Get-ModrinthVersion -ProjectId <string> -VersionNumber <string> [<CommonParameters>]
 ```
 
 ### ByProject
 
 ```
 Get-ModrinthVersion -ProjectId <string> [-Loaders <string[]>] [-GameVersions <string[]>]
- [-Featured <bool>] [-IncludeChangelog <bool>]
+ [-Featured <bool>] [-IncludeChangelog <bool>] [<CommonParameters>]
 ```
 
 ## ALIASES

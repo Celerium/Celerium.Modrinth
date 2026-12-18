@@ -22,6 +22,7 @@ Gets Modrinth versions from the hashes of their files
 
 ```
 New-ModrinthVersionFileLookup [-Hashes] <string[]> [-Algorithm <string>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -56,7 +57,6 @@ Returns the versions that contain the files with the sha1 hashes
 ```powershell
 $Hashes = (Get-ChildItem -Path .\mods -Filter *.jar | Get-FileHash -Algorithm SHA512).Hash.ToLower()
 ```
-
 New-ModrinthVersionFileLookup -Hashes $Hashes -Algorithm sha512
 
 Returns the versions of all of the jar files in the mods folder

@@ -22,7 +22,7 @@ Modifies a Modrinth report
 
 ```
 Set-ModrinthReport [-Id] <string> [-Body <string>] [-Closed <bool>]
- [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm]
+ [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

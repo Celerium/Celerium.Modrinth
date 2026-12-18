@@ -23,7 +23,7 @@ Sends a message to a Modrinth thread
 ```
 New-ModrinthThreadMessage [-Id] <string> [-Type <string>] [-Body <string>] [-Private <bool>]
  [-ReplyingTo <string>] [-OldStatus <string>] [-NewStatus <string>]
- [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm]
+ [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

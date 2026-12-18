@@ -21,7 +21,7 @@ Checks if a Modrinth project ID or slug is valid
 ### __AllParameterSets
 
 ```
-Get-ModrinthProjectValidity [-Id] <string>
+Get-ModrinthProjectValidity [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

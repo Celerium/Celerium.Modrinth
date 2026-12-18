@@ -22,6 +22,7 @@ Removes the stored Modrinth configuration folder
 
 ```
 Remove-ModrinthModuleSettings [[-ModrinthConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

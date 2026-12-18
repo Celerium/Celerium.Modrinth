@@ -21,7 +21,7 @@ Gets the Modrinth side types
 ### __AllParameterSets
 
 ```
-Get-ModrinthTagSideType
+Get-ModrinthTagSideType [<CommonParameters>]
 ```
 
 ## ALIASES

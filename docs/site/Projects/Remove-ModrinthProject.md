@@ -21,7 +21,7 @@ Deletes a Modrinth project
 ### __AllParameterSets
 
 ```
-Remove-ModrinthProject [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ModrinthProject [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

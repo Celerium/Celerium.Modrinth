@@ -21,7 +21,7 @@ Gets the Modrinth game versions
 ### __AllParameterSets
 
 ```
-Get-ModrinthTagGameVersion
+Get-ModrinthTagGameVersion [<CommonParameters>]
 ```
 
 ## ALIASES

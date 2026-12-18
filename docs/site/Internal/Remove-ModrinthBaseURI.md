@@ -21,7 +21,7 @@ Removes the Modrinth base URI from memory
 ### __AllParameterSets
 
 ```
-Remove-ModrinthBaseURI [-WhatIf] [-Confirm]
+Remove-ModrinthBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

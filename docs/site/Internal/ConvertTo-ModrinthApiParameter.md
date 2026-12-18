@@ -22,7 +22,7 @@ Converts the bound parameters of a function into API parameters
 
 ```
 ConvertTo-ModrinthApiParameter [-BoundParameter] <IDictionary> [-Include] <string[]>
- [[-NameMap] <hashtable>] [[-InputObject] <IDictionary>]
+ [[-NameMap] <hashtable>] [[-InputObject] <IDictionary>] [<CommonParameters>]
 ```
 
 ## ALIASES

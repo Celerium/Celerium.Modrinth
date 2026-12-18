@@ -21,7 +21,7 @@ Shows the Modrinth base URI
 ### __AllParameterSets
 
 ```
-Get-ModrinthBaseURI
+Get-ModrinthBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES

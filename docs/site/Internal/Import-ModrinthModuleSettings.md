@@ -22,6 +22,7 @@ Imports the Modrinth base URI, token, & JSON configuration information to the cu
 
 ```
 Import-ModrinthModuleSettings [[-ModrinthConfigPath] <string>] [[-ModrinthConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

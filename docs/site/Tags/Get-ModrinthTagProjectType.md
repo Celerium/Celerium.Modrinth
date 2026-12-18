@@ -21,7 +21,7 @@ Gets the Modrinth project types
 ### __AllParameterSets
 
 ```
-Get-ModrinthTagProjectType
+Get-ModrinthTagProjectType [<CommonParameters>]
 ```
 
 ## ALIASES

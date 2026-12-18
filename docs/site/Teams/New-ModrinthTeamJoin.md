@@ -21,7 +21,7 @@ Joins a Modrinth team
 ### __AllParameterSets
 
 ```
-New-ModrinthTeamJoin [-TeamId] <string> [-WhatIf] [-Confirm]
+New-ModrinthTeamJoin [-TeamId] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

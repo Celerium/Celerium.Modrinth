@@ -21,13 +21,13 @@ Gets one or more Modrinth threads
 ### ById (Default)
 
 ```
-Get-ModrinthThread [-Id] <string>
+Get-ModrinthThread [-Id] <string> [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Get-ModrinthThread -Ids <string[]>
+Get-ModrinthThread -Ids <string[]> [<CommonParameters>]
 ```
 
 ## ALIASES

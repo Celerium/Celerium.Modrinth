@@ -22,7 +22,7 @@ Deletes a file of a Modrinth version by its hash
 
 ```
 Remove-ModrinthVersionFile [-Hash] <string> [-Algorithm <string>] [-VersionId <string>] [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

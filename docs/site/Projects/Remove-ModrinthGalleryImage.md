@@ -21,7 +21,7 @@ Deletes a gallery image of a Modrinth project
 ### __AllParameterSets
 
 ```
-Remove-ModrinthGalleryImage [-Id] <string> -Url <string> [-WhatIf] [-Confirm]
+Remove-ModrinthGalleryImage [-Id] <string> -Url <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

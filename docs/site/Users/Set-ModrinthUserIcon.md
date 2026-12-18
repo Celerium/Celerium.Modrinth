@@ -21,7 +21,7 @@ Changes the avatar of a Modrinth user
 ### __AllParameterSets
 
 ```
-Set-ModrinthUserIcon [-Id] <string> -Path <string> [-WhatIf] [-Confirm]
+Set-ModrinthUserIcon [-Id] <string> -Path <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets statistics about Modrinth
 ### __AllParameterSets
 
 ```
-Get-ModrinthStatistic
+Get-ModrinthStatistic [<CommonParameters>]
 ```
 
 ## ALIASES

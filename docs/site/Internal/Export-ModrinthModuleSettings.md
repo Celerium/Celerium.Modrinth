@@ -22,7 +22,7 @@ Exports the Modrinth base URI, token, & JSON configuration information to file
 
 ```
 Export-ModrinthModuleSettings [[-ModrinthConfigPath] <string>] [[-ModrinthConfigFile] <string>]
- [-WhatIf] [-Confirm]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

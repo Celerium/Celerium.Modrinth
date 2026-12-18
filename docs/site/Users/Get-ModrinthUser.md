@@ -21,19 +21,19 @@ Gets one or more Modrinth users
 ### Authenticated (Default)
 
 ```
-Get-ModrinthUser
+Get-ModrinthUser [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-ModrinthUser [-Id] <string>
+Get-ModrinthUser [-Id] <string> [<CommonParameters>]
 ```
 
 ### Multiple
 
 ```
-Get-ModrinthUser -Ids <string[]>
+Get-ModrinthUser -Ids <string[]> [<CommonParameters>]
 ```
 
 ## ALIASES

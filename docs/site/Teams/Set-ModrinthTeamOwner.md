@@ -22,6 +22,7 @@ Transfers the ownership of a Modrinth team to another user
 
 ```
 Set-ModrinthTeamOwner [-TeamId] <string> [-UserId] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets the projects of a Modrinth user
 ### __AllParameterSets
 
 ```
-Get-ModrinthUserProject [-Id] <string>
+Get-ModrinthUserProject [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

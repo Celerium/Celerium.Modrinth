@@ -23,6 +23,7 @@ Modifies a Modrinth user
 ```
 Set-ModrinthUser [-Id] <string> [-Username <string>] [-Name <string>] [-Email <string>]
  [-Bio <string>] [-PayoutData <hashtable>] [-AdditionalProperty <hashtable>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
