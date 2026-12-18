@@ -104,10 +104,26 @@ Describe "Testing the release scripts with [ $PesterTestName ]" -Skip:$SkipRelea
             try {
                 $env:GITHUB_ACTIONS = $null
                 $Executable = if ($PSVersionTable.PSEdition -eq 'Desktop') { 'powershell' } else { (Get-Process -Id $PID).Path }
-                $Output = & $Executable -NoProfile -NonInteractive -File $PublishScript -Version '1.0.0' -NuGetApiKey 'not-a-real-key' 2>&1
-                $LASTEXITCODE | Should -Be 1
-                (($Output | Out-String) -replace '\s+', ' ') | Should -Match 'Direct publishing only runs inside the'
-                ($Output | Out-String) | Should -Not -Match 'not-a-real-key'
+
+                # GitHub Actions runs scripts with $ErrorActionPreference = 'Stop', which turns the stderr of a native
+                # command into a terminating error on Windows PowerShell, so the output is captured in files instead
+                $StdOut = Join-Path -Path $TestDrive -ChildPath 'publish-stdout.txt'
+                $StdErr = Join-Path -Path $TestDrive -ChildPath 'publish-stderr.txt'
+                $ProcessParams = @{
+                    FilePath                = $Executable
+                    ArgumentList            = @('-NoProfile', '-NonInteractive', '-File', "`"$PublishScript`"", '-Version', '1.0.0', '-NuGetApiKey', 'not-a-real-key')
+                    RedirectStandardOutput  = $StdOut
+                    RedirectStandardError   = $StdErr
+                    NoNewWindow             = $true
+                    Wait                    = $true
+                    PassThru                = $true
+                }
+                $Process = Start-Process @ProcessParams
+                $Output = (Get-Content -Path $StdOut, $StdErr -Raw) -join "`n"
+
+                $Process.ExitCode | Should -Be 1
+                ($Output -replace '\s+', ' ') | Should -Match 'Direct publishing only runs inside the'
+                $Output | Should -Not -Match 'not-a-real-key'
             }
             finally { $env:GITHUB_ACTIONS = $Saved }
         }

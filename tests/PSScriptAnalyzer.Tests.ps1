@@ -65,7 +65,7 @@ BeforeAll {
     $ModulePath     = Get-TestModulePath -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
     $SettingsPath   = Join-Path -Path (Join-Path -Path (Get-TestRootPath) -ChildPath 'build') -ChildPath 'PSScriptAnalyzerSettings.psd1'
 
-    $AnalyzerResults = @(Invoke-ScriptAnalyzer -Path $ModulePath -Recurse -Settings $SettingsPath)
+    $AnalyzerResults = Invoke-TestScriptAnalyzer -Path $ModulePath -Settings $SettingsPath
 
 }
 

@@ -119,7 +119,7 @@ Describe "Testing the repository with [ $PesterTestName ]" -Skip:$SkipRepository
 
         It 'Has no PSScriptAnalyzer findings' {
             $Settings   = Join-Path -Path (Join-Path -Path $RootPath -ChildPath 'build') -ChildPath $Settings
-            $Results    = @(Invoke-ScriptAnalyzer -Path $Path -Recurse -Settings $Settings | Where-Object { $_.ScriptPath -notmatch "[\\/]build[\\/]$([regex]::Escape($ModuleName))[\\/]" })
+            $Results    = @(Invoke-TestScriptAnalyzer -Path $Path -Settings $Settings | Where-Object { $_.ScriptPath -notmatch "[\\/]build[\\/]$([regex]::Escape($ModuleName))[\\/]" })
             $Summary    = ($Results | ForEach-Object { "$($_.ScriptName):$($_.Line) $($_.RuleName)" }) -join "`n"
             $Results.Count | Should -Be 0 -Because "PSScriptAnalyzer found:`n$Summary"
         }

@@ -173,3 +173,30 @@ function Get-TestSpec {
     $SpecPath = Join-Path -Path (Join-Path -Path (Get-TestRootPath) -ChildPath 'docs') -ChildPath 'Modrinth-openapi.json'
     return (Get-Content -Path $SpecPath -Raw | ConvertFrom-Json)
 }
+
+function Invoke-TestScriptAnalyzer {
+    <#
+        Runs Invoke-ScriptAnalyzer & retries it when it fails with an internal error
+
+        PSScriptAnalyzer runs its rules in parallel & on Windows PowerShell 5.1 it sometimes fails with
+        "Collection was modified; enumeration operation may not execute". The analysis is repeated so
+        that this does not fail the tests, findings are never ignored
+    #>
+    param (
+        [Parameter(Mandatory = $true)]
+        [string]$Path,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Settings
+    )
+
+    $Attempt = 0
+    while ($true) {
+        $Attempt++
+        try { return @(Invoke-ScriptAnalyzer -Path $Path -Recurse -Settings $Settings -ErrorAction Stop) }
+        catch {
+            if ($Attempt -ge 3 -or $_.Exception.Message -notmatch 'Collection was modified') { throw }
+            Write-Warning "PSScriptAnalyzer failed with an internal error, retrying [ $Attempt/3 ] - $($_.Exception.Message)"
+        }
+    }
+}

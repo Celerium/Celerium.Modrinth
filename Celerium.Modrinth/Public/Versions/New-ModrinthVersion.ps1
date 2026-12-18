@@ -174,7 +174,7 @@ function New-ModrinthVersion {
         if ($FilePath.Count -eq 0 -and $Status -ne 'draft') { throw 'At least one file is required, unless the status of the new version is draft' }
 
         $Files = for ($Index = 0; $Index -lt $FilePath.Count; $Index++) {
-            @{ Name = "file$Index"; Path = $FilePath[$Index]; FileName = [System.IO.Path]::GetFileName($FilePath[$Index]) }
+            @{ Name = "file$Index"; Path = $FilePath[$Index]; FileName = ($FilePath[$Index] -split '[\\/]')[-1] }
         }
         $Files = @($Files)
 
@@ -194,7 +194,7 @@ function New-ModrinthVersion {
 
             $Primary = $Files[0]
             if ($PrimaryFile) {
-                $PrimaryName    = [System.IO.Path]::GetFileName($PrimaryFile)
+                $PrimaryName    = ($PrimaryFile -split '[\\/]')[-1]
                 $Primary        = $Files | Where-Object { $_.FileName -eq $PrimaryName } | Select-Object -First 1
                 if (-not $Primary) { throw "The primary file [ $PrimaryFile ] is not one of the -FilePath files" }
             }
@@ -205,7 +205,7 @@ function New-ModrinthVersion {
         if ($FileTypes) {
             $FileTypeMap = @{}
             foreach ($Key in $FileTypes.Keys) {
-                $KeyName    = [System.IO.Path]::GetFileName([string]$Key)
+                $KeyName    = ([string]$Key -split '[\\/]')[-1]
                 $Part       = $Files | Where-Object { $_.FileName -eq $KeyName } | Select-Object -First 1
                 if (-not $Part) { throw "The file type key [ $Key ] is not one of the -FilePath files" }
                 $FileTypeMap[$Part.Name] = $FileTypes[$Key]

@@ -62,7 +62,7 @@ function New-ModrinthVersionFile {
     process {
 
         $Files = for ($Index = 0; $Index -lt $FilePath.Count; $Index++) {
-            @{ Name = "file$Index"; Path = $FilePath[$Index]; FileName = [System.IO.Path]::GetFileName($FilePath[$Index]) }
+            @{ Name = "file$Index"; Path = $FilePath[$Index]; FileName = ($FilePath[$Index] -split '[\\/]')[-1] }
         }
         $Files = @($Files)
 
@@ -71,7 +71,7 @@ function New-ModrinthVersionFile {
         if ($FileTypes) {
             $FileTypeMap = @{}
             foreach ($Key in $FileTypes.Keys) {
-                $KeyName    = [System.IO.Path]::GetFileName([string]$Key)
+                $KeyName    = ([string]$Key -split '[\\/]')[-1]
                 $Part       = $Files | Where-Object { $_.FileName -eq $KeyName } | Select-Object -First 1
                 if (-not $Part) { throw "The file type key [ $Key ] is not one of the -FilePath files" }
                 $FileTypeMap[$Part.Name] = $FileTypes[$Key]
