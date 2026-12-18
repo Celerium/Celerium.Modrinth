@@ -1,0 +1,138 @@
+name: Release module
+
+# The shared release logic, used by both release paths:
+#   - release.yml       - manual (Actions > Release > Run workflow, or ./build/Publish-CeleriumModule.ps1)
+#   - release-auto.yml  - automatic, when a new ModuleVersion is merged to main
+#
+# Order (every step is skipped when it is already done, so a failed or repeated run is safe to retry):
+#   1. CI          - validate, build, & test on Windows PowerShell 5.1 & PowerShell 7+ on Windows, Linux, & macOS
+#   2. Build       - build/<ModuleName>/<Version> (only the psd1 & psm1) & test the built module
+#   3. State       - build/workflows/Get-ReleaseState.ps1 fails when the tag is on another commit or the version
+#                    is already published with different content
+#   4. Publish     - PowerShell Gallery (PSGALLERY_API_KEY secret)
+#   5. Release     - GitHub release v<Version> with the built module, only after a successful publish
+#   6. Changelog   - CHANGELOG.md entry & the build/<ModuleName>/<Version> output are committed to the default branch
+#
+# Required: the PSGALLERY_API_KEY secret & permission for github-actions[bot] to push to the default branch
+
+on:
+  workflow_call:
+    inputs:
+      dry_run:
+        description: 'Build & validate only, nothing is published, released, or committed'
+        type: boolean
+        default: true
+    secrets:
+      PSGALLERY_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  MODULE_NAME: Celerium.Modrinth
+
+jobs:
+
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish & release
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.repository }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Initialize the runner
+        run: ./build/runners/Initialize-Runner.ps1 -Modules 'ModuleBuilder', 'Pester', 'PSScriptAnalyzer'
+
+      - name: Get the module version
+        id: version
+        run: |
+          $Version = (Import-PowerShellDataFile -Path "./$env:MODULE_NAME/$env:MODULE_NAME.psd1").ModuleVersion
+          "MODULE_VERSION=$Version" >> $env:GITHUB_ENV
+          "version=$Version" >> $env:GITHUB_OUTPUT
+
+      - name: Build the module
+        run: ./build/Invoke-ModuleBuild.ps1 -Version $env:MODULE_VERSION
+
+      - name: Test the built module
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget built
+
+      - name: Get the release state
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./build/workflows/Get-ReleaseState.ps1 -ModuleName $env:MODULE_NAME -Version $env:MODULE_VERSION -Commit $env:GITHUB_SHA | Format-List
+
+      - name: Validate publishing (dry run)
+        if: inputs.dry_run
+        run: ./build/Publish-CeleriumModule.ps1 -Version $env:MODULE_VERSION -NuGetApiKey 'DRY-RUN-NOT-A-KEY' -WhatIf
+
+      - name: Publish to the PowerShell Gallery
+        if: ${{ !inputs.dry_run && steps.state.outputs.publish_needed == 'true' }}
+        env:
+          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
+        run: |
+          if (-not $env:PSGALLERY_API_KEY) { throw 'The PSGALLERY_API_KEY secret is not set' }
+          ./build/Publish-CeleriumModule.ps1 -Version $env:MODULE_VERSION -NuGetApiKey $env:PSGALLERY_API_KEY -Confirm:$false
+
+      - name: Create the GitHub release
+        if: ${{ !inputs.dry_run && steps.state.outputs.release_needed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $Tag = "v$env:MODULE_VERSION"
+          $Archive = "./$env:MODULE_NAME-$env:MODULE_VERSION.zip"
+          Compress-Archive -Path "./build/$env:MODULE_NAME/$env:MODULE_VERSION/*" -DestinationPath $Archive -Force
+          gh release create $Tag $Archive --target $env:GITHUB_SHA --title "$env:MODULE_NAME $Tag" --generate-notes
+          if ($LASTEXITCODE) { throw "The release [ $Tag ] could not be created" }
+
+      - name: Update the changelog & commit the build output
+        if: ${{ !inputs.dry_run && steps.state.outputs.commit_needed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          $Tag = "v$env:MODULE_VERSION"
+          $BuildOutput = "build/$env:MODULE_NAME/$env:MODULE_VERSION"
+
+          # The build output is kept aside because the default branch may have moved since this commit
+          $Kept = Join-Path -Path $env:RUNNER_TEMP -ChildPath 'build-output'
+          Copy-Item -Path $BuildOutput -Destination $Kept -Recurse -Force
+
+          git fetch origin $env:DEFAULT_BRANCH
+          git checkout -B release-commit "origin/$env:DEFAULT_BRANCH"
+
+          New-Item -Path $BuildOutput -ItemType Directory -Force > $null
+          Copy-Item -Path "$Kept/*" -Destination $BuildOutput -Force
+
+          $Release = gh release view $Tag --json body,publishedAt,url | ConvertFrom-Json
+          if ($LASTEXITCODE) { throw "The release [ $Tag ] was not found" }
+
+          ./build/workflows/Update-Changelog.ps1 -Tag $Tag -Notes $Release.body -ReleaseUrl $Release.url -Date ([datetime]$Release.publishedAt).ToUniversalTime() | Format-List
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- CHANGELOG.md $BuildOutput
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Output 'The changelog & build output are already up to date'; exit 0 }
+
+          git commit -m "release: $Tag changelog & build output [skip ci]"
+          git push origin "HEAD:$env:DEFAULT_BRANCH"
+          if ($LASTEXITCODE) { throw 'The changelog commit could not be pushed, re-run the workflow to retry' }

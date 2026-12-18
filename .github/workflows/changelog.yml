@@ -1,0 +1,61 @@
+name: Changelog
+
+# Adds a release that was published in the GitHub UI to CHANGELOG.md
+#
+# Releases created by release-module.yml update the changelog themselves (a release created by the
+# GITHUB_TOKEN does not trigger this workflow). build/workflows/Update-Changelog.ps1 is idempotent,
+# so an entry is never added twice
+
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The tag of the release, such as v1.0.0'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+
+  changelog:
+    name: Update CHANGELOG.md
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Add the release to CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          $Tag = "$env:RELEASE_TAG".Trim()
+          if (-not $Tag) { throw 'No release tag was provided' }
+
+          $Release = gh release view $Tag --json body,publishedAt,url | ConvertFrom-Json
+          if ($LASTEXITCODE) { throw "The release [ $Tag ] was not found" }
+
+          $Result = ./build/workflows/Update-Changelog.ps1 -Tag $Tag -Notes $Release.body -ReleaseUrl $Release.url -Date ([datetime]$Release.publishedAt).ToUniversalTime()
+          if (-not $Result.Changed) { Write-Output "CHANGELOG.md already contains [ $Tag ]"; exit 0 }
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- CHANGELOG.md
+          git commit -m "docs: add $Tag to CHANGELOG.md [skip ci]"
+          git push origin "HEAD:$env:DEFAULT_BRANCH"

@@ -1,0 +1,45 @@
+name: API spec check
+
+# Compares the committed Modrinth OpenAPI spec (docs/Modrinth-openapi.yaml & .json) with the official spec
+#   https://docs.modrinth.com/openapi.yaml
+# When they differ the job summary lists the changed operations & schemas, the report is uploaded, & the job fails
+# To update the module
+#   1. Run ./build/Get-ModrinthSpec.ps1
+#   2. Run ./build/Update-EndpointCsv.ps1 & add or update the functions of the changed endpoints
+#   3. Review & commit the changes
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  spec:
+    name: Compare the OpenAPI spec
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize the runner
+        run: ./build/runners/Initialize-Runner.ps1 -Modules 'powershell-yaml'
+
+      - name: Compare the specs
+        run: ./build/Compare-ModrinthSpec.ps1 -SummaryPath $env:GITHUB_STEP_SUMMARY -ReportPath "$env:RUNNER_TEMP/api-spec-report.md" -FailOnDifference | Format-List Identical, LocalVersion, OnlineVersion
+
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-spec-report
+          path: ${{ runner.temp }}/api-spec-report.md
+          if-no-files-found: ignore

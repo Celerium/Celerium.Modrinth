@@ -1,0 +1,25 @@
+name: Release
+
+# Manual release path - run from Actions > Release > Run workflow, or with ./build/Publish-CeleriumModule.ps1
+# The shared release logic is in release-module.yml
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (build & validate, but do not publish, release, or commit)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+
+  release:
+    name: Release
+    uses: ./.github/workflows/release-module.yml
+    with:
+      dry_run: ${{ inputs.dry_run }}
+    secrets:
+      PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}

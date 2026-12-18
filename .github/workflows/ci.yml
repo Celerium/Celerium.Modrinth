@@ -1,0 +1,117 @@
+name: CI
+
+# Validates, builds, & tests the module on every supported platform:
+#   - Windows PowerShell 5.1
+#   - PowerShell 7+ (latest stable on the runner image) on Windows, Linux, & macOS
+#
+# The pinned module versions in build/Dependencies.psd1 are installed by build/runners/Initialize-Runner.ps1
+# This workflow is also called by release-module.yml so that a release is never published without these tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+
+  validate:
+    name: Generated files are up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize the runner
+        run: ./build/runners/Initialize-Runner.ps1 -Modules 'powershell-yaml', 'PSScriptAnalyzer'
+
+      - name: The module manifest exports every function & alias
+        run: ./build/Update-ModuleManifestExports.ps1 -Test
+
+      - name: The OpenAPI JSON matches the OpenAPI YAML
+        run: ./build/ConvertTo-ModrinthSpecJson.ps1 -Test
+
+      - name: Every endpoint is tracked in docs/Endpoints.csv
+        run: ./build/Update-EndpointCsv.ps1 -Test
+
+      - name: PSScriptAnalyzer (repository)
+        run: |
+          $Results = Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./build/PSScriptAnalyzerSettings.psd1
+          $Results | Format-Table -AutoSize RuleName, ScriptName, Line, Message | Out-String -Width 300
+          if ($Results) { throw "PSScriptAnalyzer found [ $(@($Results).Count) ] issues" }
+
+  test:
+    name: ${{ matrix.name }}
+    needs: validate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 'Windows PowerShell 5.1', os: windows-latest, shell: powershell,  id: windows-ps51 }
+          - { name: 'Windows PowerShell 7+',  os: windows-latest, shell: pwsh,        id: windows-pwsh }
+          - { name: 'Linux PowerShell 7+',    os: ubuntu-latest,  shell: pwsh,        id: linux-pwsh }
+          - { name: 'macOS PowerShell 7+',    os: macos-latest,   shell: pwsh,        id: macos-pwsh }
+
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize the runner
+        run: ./build/runners/Initialize-Runner.ps1 -Modules 'ModuleBuilder', 'Pester', 'PSScriptAnalyzer'
+
+      - name: Test the source module
+        run: ./build/Invoke-PesterTests.ps1 -BuildTarget notBuilt
+
+      - name: Build the module
+        run: ./build/Invoke-ModuleBuild.ps1
+
+      - name: Test the built module
+        run: ./build/Invoke-PesterTests.ps1 -BuildTarget built
+
+      - name: Upload the test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.id }}
+          path: build/*_Results.xml
+          if-no-files-found: warn
+
+  docs:
+    name: Documentation builds
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize the runner
+        run: ./build/runners/Initialize-Runner.ps1 -Modules 'Microsoft.PowerShell.PlatyPS'
+
+      - name: Generate the documentation
+        run: ./build/Invoke-HelpContent.ps1

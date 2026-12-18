@@ -1,0 +1,56 @@
+name: Documentation
+
+# Regenerates the endpoint tracking CSV & the GitHub pages documentation in /docs with the scripts in /build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'Celerium.Modrinth/**'
+      - 'build/Update-HelpContent.ps1'
+      - 'build/Invoke-HelpContent.ps1'
+      - 'build/Update-EndpointCsv.ps1'
+      - 'docs/Modrinth-openapi.json'
+      - 'README.md'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+
+  docs:
+    name: Build documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize the runner
+        run: ./build/runners/Initialize-Runner.ps1 -Modules 'Microsoft.PowerShell.PlatyPS'
+
+      - name: Update the endpoint tracking CSV
+        run: ./build/Update-EndpointCsv.ps1
+
+      - name: Build the documentation
+        run: ./build/Invoke-HelpContent.ps1
+
+      - name: Commit the documentation changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          if (git status --porcelain docs) {
+            git commit -m 'docs: regenerate documentation [skip ci]'
+            git push
+          }
+          else { Write-Output 'The documentation is up to date' }
