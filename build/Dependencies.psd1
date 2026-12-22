@@ -9,6 +9,7 @@
         'Pester'                        = '6.3.0'
         'PSScriptAnalyzer'              = '1.25.0'
         'Microsoft.PowerShell.PlatyPS'  = '1.0.4'
+        'Microsoft.PowerShell.PSResourceGet' = '1.3.1'
         'powershell-yaml'               = '0.4.12'
     }
 }

@@ -1,4 +1,4 @@
-name: API spec check
+name: APISpec
 
 # Compares the committed Modrinth OpenAPI spec (docs/Modrinth-openapi.yaml & .json) with the official spec
 #   https://docs.modrinth.com/openapi.yaml

@@ -7,8 +7,9 @@ committed build output.
 
 ## Starting a release
 
-Releases are only started manually, merging a new `ModuleVersion` to `main` does not release it:
+Releases are started by a version tag or manually, merging a new `ModuleVersion` to `main` only runs a dry run:
 
+- Push a `v<ModuleVersion>` tag (such as `v1.0.0`)
 - GitHub: **Actions > Release > Run workflow** (`dry_run` is on by default)
 - From a workstation: `./build/Publish-CeleriumModule.ps1 -Wait` (requires the GitHub CLI)
 
@@ -54,4 +55,4 @@ documentation & changelog workflows, which commit generated files.
 | The changelog commit could not be pushed        | Re-run the workflow, publishing & the release are skipped               |
 | The tag exists on another commit                | Increase `ModuleVersion`, a version is never moved to a new commit      |
 | The version is published with different content | Increase `ModuleVersion`, a Gallery version cannot be replaced          |
-| A release was created in the GitHub UI          | The [Changelog](workflows/changelog.yml) workflow adds its entry        |
+| The Release workflow completed successfully     | The [ChangeLog](workflows/changelog.yml) workflow adds its entry        |

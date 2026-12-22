@@ -7,9 +7,7 @@ name: PSScriptAnalyzer
 
 on:
   push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
   schedule:
     - cron: '21 8 * * 1'
 

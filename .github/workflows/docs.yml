@@ -3,16 +3,9 @@ name: Documentation
 # Regenerates the endpoint tracking CSV & the GitHub pages documentation in /docs with the scripts in /build
 
 on:
-  workflow_dispatch:
   push:
     branches: [ "main" ]
-    paths:
-      - 'Celerium.Modrinth/**'
-      - 'build/Update-HelpContent.ps1'
-      - 'build/Invoke-HelpContent.ps1'
-      - 'build/Update-EndpointCsv.ps1'
-      - 'docs/Modrinth-openapi.json'
-      - 'README.md'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -45,6 +38,7 @@ jobs:
         run: ./build/Invoke-HelpContent.ps1
 
       - name: Commit the documentation changes
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

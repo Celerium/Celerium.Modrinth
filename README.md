@@ -155,6 +155,7 @@ New-ModrinthVersion -ProjectId 'AABBCCDD' -Name '1.0.0' -VersionNumber '1.0.0' -
 | Install the pinned prerequisites    | `./build/Install-Prerequisites.ps1`             |
 | Download & convert the OpenAPI spec | `./build/Get-ModrinthSpec.ps1`                  |
 | Compare with the online spec        | `./build/Compare-ModrinthSpec.ps1`              |
+| Scaffold a new function             | `./build/New-Command.ps1 -Name <Verb-Noun> -Category <Category>` |
 | Update the manifest exports         | `./build/Update-ModuleManifestExports.ps1`      |
 | Update docs/Endpoints.csv           | `./build/Update-EndpointCsv.ps1`                |
 | Run the tests                       | `./build/Invoke-PesterTests.ps1`                |

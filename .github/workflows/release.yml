@@ -1,7 +1,10 @@
 name: Release
 
-# Builds, tests, & releases the module. Releases are only started manually:
-#   - Actions > Release > Run workflow, or ./build/Publish-CeleriumModule.ps1 (dry_run is on by default)
+# Builds, tests, & releases the module
+#   - A push to main builds, tests, & does a dry run of the publishing
+#   - A version tag (v*) publishes, the tag must match the ModuleVersion of the manifest
+#   - Actions > Release > Run workflow publishes unless dry_run is set (dry_run is on by default)
+# The ChangeLog workflow runs after this workflow completes successfully
 #
 # Order (every step is skipped when it is already done, so a failed or repeated run is safe to retry):
 #   1. CI          - validate, build, & test on Windows PowerShell 5.1 & PowerShell 7+ on Windows, Linux, & macOS (ci.yml)
@@ -15,6 +18,9 @@ name: Release
 # Required: the PSGALLERY_API_KEY secret & permission for github-actions[bot] to push to the default branch
 
 on:
+  push:
+    branches: [ "main" ]
+    tags: [ 'v*' ]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -42,10 +48,13 @@ jobs:
     permissions:
       contents: write
     concurrency:
-      group: release-${{ github.repository }}
+      # Per ref, so a push to main (dry run) never cancels a pending tag (publish) run
+      group: release-${{ github.ref }}
       cancel-in-progress: false
     env:
-      DRY_RUN: ${{ inputs.dry_run }}
+      # A push to main is a dry run, a version tag or a manual run publishes unless dry_run is set
+      # (inputs.dry_run is empty for push events)
+      DRY_RUN: ${{ (github.event_name == 'push' && github.ref_type == 'branch') || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     defaults:
       run:
         shell: pwsh
@@ -62,6 +71,9 @@ jobs:
       - name: Get the module version
         run: |
           $Version = (Import-PowerShellDataFile -Path "./$env:MODULE_NAME/$env:MODULE_NAME.psd1").ModuleVersion
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$Version") {
+            throw "The tag [ $env:GITHUB_REF_NAME ] does not match the manifest version [ v$Version ]"
+          }
           "MODULE_VERSION=$Version" >> $env:GITHUB_ENV
 
       - name: Build the module
@@ -74,10 +86,16 @@ jobs:
         id: state
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./build/workflows/Get-ReleaseState.ps1 -ModuleName $env:MODULE_NAME -Version $env:MODULE_VERSION -Commit $env:GITHUB_SHA | Format-List
+        run: |
+          # A dry run (such as a push to main after a release) reports the release state problems as warnings
+          try { ./build/workflows/Get-ReleaseState.ps1 -ModuleName $env:MODULE_NAME -Version $env:MODULE_VERSION -Commit $env:GITHUB_SHA | Format-List }
+          catch {
+            if ($env:DRY_RUN -ne 'true') { throw }
+            Write-Output "::warning::$($_.Exception.Message)"
+          }
 
       - name: Validate publishing (dry run)
-        if: env.DRY_RUN == 'true'
+        if: env.DRY_RUN == 'true' && steps.state.outputs.publish_needed == 'true'
         run: ./build/Publish-CeleriumModule.ps1 -Version $env:MODULE_VERSION -NuGetApiKey 'DRY-RUN-NOT-A-KEY' -WhatIf
 
       - name: Publish to the PowerShell Gallery
