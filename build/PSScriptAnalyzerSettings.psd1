@@ -6,7 +6,9 @@
         # Plural nouns are used where the API resource is plural (Get-ModrinthModuleSettings, Set-ModrinthProjectBulk -Ids)
         'PSUseSingularNouns',
         # -ApiKey is a plain text token parameter by design, it is converted to a SecureString immediately
-        'PSAvoidUsingPlainTextForPassword'
+        'PSAvoidUsingPlainTextForPassword',
+        # The -ApiKey parameter & the tests convert plain text keys to a SecureString by design
+        'PSAvoidUsingConvertToSecureStringWithPlainText'
     )
 
     Rules        = @{
