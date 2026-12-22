@@ -13,7 +13,7 @@ name: Release
 #                    is already published with different content
 #   4. Publish     - PowerShell Gallery (PSGALLERY_API_KEY secret)
 #   5. Release     - GitHub release v<Version> with the built module, only after a successful publish
-#   6. Changelog   - CHANGELOG.md entry & the build/<ModuleName>/<Version> output are committed to the default branch
+#   6. Changelog   - the CHANGELOG.md entry is committed to the default branch (the build output is not committed)
 #
 # Required: the PSGALLERY_API_KEY secret & permission for github-actions[bot] to push to the default branch
 
@@ -117,24 +117,17 @@ jobs:
           gh release create $Tag $Archive --target $env:GITHUB_SHA --title "$env:MODULE_NAME $Tag" --generate-notes
           if ($LASTEXITCODE) { throw "The release [ $Tag ] could not be created" }
 
-      - name: Update the changelog & commit the build output
+      - name: Update the changelog
         if: env.DRY_RUN != 'true' && steps.state.outputs.commit_needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           $Tag = "v$env:MODULE_VERSION"
-          $BuildOutput = "build/$env:MODULE_NAME/$env:MODULE_VERSION"
 
-          # The build output is kept aside because the default branch may have moved since this commit
-          $Kept = Join-Path -Path $env:RUNNER_TEMP -ChildPath 'build-output'
-          Copy-Item -Path $BuildOutput -Destination $Kept -Recurse -Force
-
+          # The default branch may have moved since this commit, the build output is not committed
           git fetch origin $env:DEFAULT_BRANCH
           git checkout -B release-commit "origin/$env:DEFAULT_BRANCH"
-
-          New-Item -Path $BuildOutput -ItemType Directory -Force > $null
-          Copy-Item -Path "$Kept/*" -Destination $BuildOutput -Force
 
           $Release = gh release view $Tag --json body,publishedAt,url | ConvertFrom-Json
           if ($LASTEXITCODE) { throw "The release [ $Tag ] was not found" }
@@ -143,10 +136,10 @@ jobs:
 
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- CHANGELOG.md $BuildOutput
+          git add -- CHANGELOG.md
           git diff --cached --quiet
-          if ($LASTEXITCODE -eq 0) { Write-Output 'The changelog & build output are already up to date'; exit 0 }
+          if ($LASTEXITCODE -eq 0) { Write-Output 'The changelog is already up to date'; exit 0 }
 
-          git commit -m "release: $Tag changelog & build output [skip ci]"
+          git commit -m "release: $Tag changelog [skip ci]"
           git push origin "HEAD:$env:DEFAULT_BRANCH"
           if ($LASTEXITCODE) { throw 'The changelog commit could not be pushed, re-run the workflow to retry' }

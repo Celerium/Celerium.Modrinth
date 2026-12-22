@@ -23,7 +23,6 @@
         - Git tag               - Does the v<Version> tag exist & on which commit?
         - GitHub release        - Does the v<Version> release exist?
         - CHANGELOG.md          - Does the changelog already have a v<Version> entry?
-        - Build output          - Is build/<ModuleName>/<Version> committed?
 
     The script fails clearly when the version cannot safely be reused:
 
@@ -161,15 +160,14 @@ if (-not $SkipGallery) {
 
 #EndRegion  [ PowerShell Gallery ]
 
-#Region     [ Changelog & build output ]
+#Region     [ Changelog ]
 
 $ChangelogPath      = Join-Path -Path $RootPath -ChildPath 'CHANGELOG.md'
 $ChangelogUpdated   = (Test-Path -Path $ChangelogPath) -and ((Get-Content -Path $ChangelogPath -Raw) -match "(?m)^## \[$([regex]::Escape($Tag))\]")
 
-$RelativeBuildPath  = "build/$ModuleName/$Version"
-$BuildCommitted     = [bool](git -C $RootPath ls-files -- "$RelativeBuildPath/$ModuleName.psm1" 2>$null)
+# The build output (build/<ModuleName>/<Version>) is not committed, it is attached to the GitHub release
 
-#EndRegion  [ Changelog & build output ]
+#EndRegion  [ Changelog ]
 
 $State = [PSCustomObject]@{
     ModuleName          = $ModuleName
@@ -180,10 +178,9 @@ $State = [PSCustomObject]@{
     Published           = $Published
     ReleaseExists       = $ReleaseExists
     ChangelogUpdated    = $ChangelogUpdated
-    BuildCommitted      = $BuildCommitted
     PublishNeeded       = -not $Published
     ReleaseNeeded       = -not $ReleaseExists
-    CommitNeeded        = -not ($ChangelogUpdated -and $BuildCommitted)
+    CommitNeeded        = -not $ChangelogUpdated
 }
 
 if ($env:GITHUB_OUTPUT) {

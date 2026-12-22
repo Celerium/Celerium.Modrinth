@@ -18,9 +18,9 @@
 .DESCRIPTION
     The Publish-CeleriumModule script is the single entry point for publishing the module
 
-    Every publication runs the same release logic (.github/workflows/release-module.yml), which
+    Every publication runs the same release logic (.github/workflows/release.yml), which
     builds & tests the module on every supported platform, publishes it to the PowerShell Gallery,
-    creates the GitHub release, & updates CHANGELOG.md & the committed build output. Because of this
+    creates the GitHub release, & updates CHANGELOG.md. Because of this
     a module is never published without its GitHub release & changelog entry
 
         - Dispatch (default) - Run from a workstation to start a manual release. The script starts the

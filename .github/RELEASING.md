@@ -2,8 +2,8 @@
 
 Every publication of the module to the PowerShell Gallery runs the same release logic in
 [release.yml](workflows/release.yml). Because the publish step only runs inside that
-workflow, a published version always gets its GitHub release, its `CHANGELOG.md` entry, & its
-committed build output.
+workflow, a published version always gets its GitHub release (with the built module as a zip) & its
+`CHANGELOG.md` entry. The build output itself is not committed to the repository.
 
 ## Starting a release
 
@@ -24,7 +24,7 @@ Releases are started by a version tag or manually, merging a new `ModuleVersion`
    - the version is already in the Gallery with a different `.psm1` than this build (SHA256)
 4. **Publish** - to the PowerShell Gallery (skipped when this exact build is already published)
 5. **GitHub release** - `v<Version>` with generated notes & the built module as a zip, only after a successful publish (skipped when it exists)
-6. **Changelog & build output** - [Update-Changelog.ps1](../build/workflows/Update-Changelog.ps1) adds the release notes to `CHANGELOG.md` & the build output is committed to the default branch with `[skip ci]` (skipped when already done)
+6. **Changelog** - [Update-Changelog.ps1](../build/workflows/Update-Changelog.ps1) adds the release notes to `CHANGELOG.md`, which is committed to the default branch with `[skip ci]` (skipped when already done)
 
 Every step is skipped when it is already done, so a failed run can be re-run safely without duplicate
 publications, releases, or changelog entries. Releases run one at a time (`concurrency: release-<repository>`).

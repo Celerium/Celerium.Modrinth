@@ -137,7 +137,6 @@ Describe "Testing the release scripts with [ $PesterTestName ]" -Skip:$SkipRelea
             Mock git {
                 $Joined = $args -join ' '
                 if ($Joined -match 'ls-remote') { if ($global:TestTagCommit) { "$global:TestTagCommit`trefs/tags/v9.9.9" }; return }
-                if ($Joined -match 'ls-files') { return }
                 if ($Joined -match 'rev-parse') { return 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
             }
             Mock gh { $global:LASTEXITCODE = 1 }
@@ -154,6 +153,16 @@ Describe "Testing the release scripts with [ $PesterTestName ]" -Skip:$SkipRelea
             $State.ReleaseNeeded    | Should -BeTrue
             $State.CommitNeeded     | Should -BeTrue
             $State.Tag              | Should -Be 'v9.9.9'
+        }
+
+        It 'Needs no commit when the changelog has the entry (the build output is not committed)' {
+            Mock Get-Content -ParameterFilter { $Path -like '*CHANGELOG.md' } { "# Changelog`n`n## [v9.9.9](https://example.invalid) - 2026-01-01`n" }
+
+            $State = & $StateScript -ModuleName $ModuleName -Version '9.9.9' -Commit 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' -SkipGallery
+
+            $State.ChangelogUpdated | Should -BeTrue
+            $State.CommitNeeded     | Should -BeFalse
+            $State.PSObject.Properties.Name | Should -Not -Contain 'BuildCommitted'
         }
 
         It 'Continues a release whose tag is on the same commit' {
